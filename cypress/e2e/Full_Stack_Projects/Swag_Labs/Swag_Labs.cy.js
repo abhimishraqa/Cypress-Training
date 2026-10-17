@@ -90,9 +90,18 @@ describe('Swag Labs', () => {
     cy.get('.cart_item') .each((product) => {
       cy.log(product.text()); 
     });
+
       // Go to checkout
-    
+
+    cy.get('[data-test="checkout"]').click();
+
       // Fill the details
+
+    cy.get('#first-name').type("Test")
+    cy.get('#last-name').type("User")
+    cy.get('#postal-code').type("12345")
+    cy.get('[data-test="continue"]').click();
+    cy.get('[data-test="finish"]').click();
       
       // Get the information and print in the console.
       
