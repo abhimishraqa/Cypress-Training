@@ -4,7 +4,7 @@
 
 I use this repository to practice end-to-end testing with **Cypress and JavaScript**. It contains my own tests, learning exercises, and Cypress starter examples.
 
-My featured test is the **Swag Labs checkout flow** on the SauceDemo sample store. It signs in, changes the product sort order, adds and removes products, and verifies the exact cart contents and the final order confirmation.
+My featured test covers an **end-to-end e-commerce flow** on the SauceDemo sample store. It signs in, changes the product sort order, opens a product detail page, adds and removes products, and verifies the exact cart contents and final order confirmation. I also use Cypress to automate UI interactions in the Bihar EWS and Niwas forms.
 
 ## 🎯 Goals
 
@@ -48,7 +48,10 @@ My featured test is the **Swag Labs checkout flow** on the SauceDemo sample stor
     - `1-getting-started/` → Cypress getting-started examples
     - `2-advanced-examples/` → Cypress advanced examples
   - **`Full_Stack_Projects/`** → My Cypress practice projects
-    - [**`Swag_Labs/`**](cypress/e2e/Full_Stack_Projects/Swag_Labs/) → SauceDemo checkout test
+    - [**`Swag_Labs/`**](cypress/e2e/Full_Stack_Projects/Swag_Labs/) → End-to-end e-commerce testing
+    - **`Form_Automations/`** → UI automation for Bihar application forms
+      - [`Bihar_EWS.cy.js`](cypress/e2e/Full_Stack_Projects/Form_Automations/Bihar_EWS.cy.js) → EWS form interactions
+      - [`Bihar_Niwas.cy.js`](cypress/e2e/Full_Stack_Projects/Form_Automations/Bihar_Niwas.cy.js) → Residence certificate form interactions
   - **`StartingSteps/`** → My early Cypress exercises and test cases
 - **`cypress/fixtures/`** → Test data files
 - **`cypress/support/`** → Cypress support files
@@ -58,6 +61,8 @@ My featured test is the **Swag Labs checkout flow** on the SauceDemo sample stor
 - **`package.json`** → Project dependencies and npm scripts
 
 ## ✅ Example Test
+
+### End-to-End E-commerce Testing — Swag Labs
 
 This excerpt from my Swag Labs test verifies what happens after the shopper clicks **Finish**.
 
@@ -76,6 +81,13 @@ The full test also checks the cart count and verifies that the cart contains exa
 **Verified run:** 1 passed, 0 failed with Cypress 16.2.0 on Windows using headless Electron.
 
 [View the full Swag Labs test](cypress/e2e/Full_Stack_Projects/Swag_Labs/Swag_Labs.cy.js)
+
+### UI Automation — Bihar EWS & Niwas Forms
+
+These Cypress specs fill form fields with test data, select dropdown options and radio buttons, and check that expected controls are visible. The EWS and Niwas flows end before application submission.
+
+- [EWS form spec](cypress/e2e/Full_Stack_Projects/Form_Automations/Bihar_EWS.cy.js)
+- [Niwas form spec](cypress/e2e/Full_Stack_Projects/Form_Automations/Bihar_Niwas.cy.js)
 
 ## 📖 Learning Notes
 
