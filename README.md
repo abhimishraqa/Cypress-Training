@@ -2,73 +2,92 @@
 
 ## 📌 About This Repository
 
-This repository is created to practice and learn **Cypress**, a modern end-to-end testing framework for web applications.  
-It contains sample configurations, test cases, and experiments as I explore Cypress features.
+I use this repository to practice end-to-end testing with **Cypress and JavaScript**. It contains my own tests, learning exercises, and Cypress starter examples.
+
+My featured test is the **Swag Labs checkout flow** on the SauceDemo sample store. It signs in, changes the product sort order, adds and removes products, and verifies the exact cart contents and the final order confirmation.
 
 ## 🎯 Goals
 
-- Understand Cypress basics
-- Write simple end-to-end tests
-- Explore advanced features like fixtures, intercepts, and custom commands
-- Build confidence in automated testing workflows
+- Automate common user journeys with Cypress.
+- Write assertions for outcomes users can verify, such as cart contents and order confirmation.
+- Explore fixtures, network intercepts, and custom commands through practice.
 
 ## 🛠️ Setup Instructions
-1. Clone the repository:
-   
-```
+
+1. Clone the repository and open the project folder.
+
+   ```bash
    git clone https://github.com/abhimishraqa/Cypress-Training.git
+   cd Cypress-Training
    ```
-2. Install dependencies:
-   
-```
-   npm install
+
+2. Install the dependencies.
+
+   ```bash
+   npm ci
    ```
-3. Run Cypress:
-   
-```
+
+3. Open Cypress to run tests interactively.
+
+   ```bash
    npx cypress open
    ```
 
-## 📂 Project Structure:
+   To run just the featured Swag Labs test from the terminal:
 
+   ```bash
+   npx cypress run --spec "cypress/e2e/Full_Stack_Projects/Swag_Labs/Swag_Labs.cy.js"
+   ```
 
-* **`cypress/e2e/`** → End-to-end test files
-  * **`Cypress_Provided_Examples/`** → Cypress-provided sample tests for learning and reference
-    * `1-getting-started/` → Cypress getting-started examples
-    * `2-advanced-examples/` → Cypress advanced examples
-  * **`Full_Stack_Projects/`** → My own Cypress practice projects
-    * `Swag_Labs/` → SauceDemo end-to-end testing project
-  * **`StartingSteps/`** → Cypress learning and practice test cases
-* **`cypress/fixtures/`** → Test data files
-* **`cypress/support/`** → Reusable commands and support files
-  * `commands.js` → Custom Cypress commands
-  * `e2e.js` → Global support file
-* **`cypress.config.js`** → Cypress configuration file
-* **`package.json`** → Project dependencies
+> **Windows PowerShell note:** If PowerShell blocks npm scripts, use `npm.cmd ci` and replace `npx` with `npx.cmd` in the commands above.
 
-## ✅ Example Test:  
+## 📂 Project Structure
 
+- **`cypress/e2e/`** → End-to-end test files
+  - **`Cypress_Provided_Examples/`** → Cypress-provided sample tests for learning and reference
+    - `1-getting-started/` → Cypress getting-started examples
+    - `2-advanced-examples/` → Cypress advanced examples
+  - **`Full_Stack_Projects/`** → My Cypress practice projects
+    - [**`Swag_Labs/`**](cypress/e2e/Full_Stack_Projects/Swag_Labs/) → SauceDemo checkout test
+  - **`StartingSteps/`** → My early Cypress exercises and test cases
+- **`cypress/fixtures/`** → Test data files
+- **`cypress/support/`** → Cypress support files
+  - `commands.js` → Starter file for custom Cypress commands
+  - `e2e.js` → Global support file
+- **`cypress.config.js`** → Cypress configuration file
+- **`package.json`** → Project dependencies and npm scripts
+
+## ✅ Example Test
+
+This excerpt from my Swag Labs test verifies what happens after the shopper clicks **Finish**.
+
+```javascript
+cy.get('[data-test="finish"]').click();
+
+cy.location('pathname').should('eq', '/checkout-complete.html');
+cy.get('[data-test="complete-header"]')
+  .should('be.visible')
+  .and('have.text', 'Thank you for your order!');
+cy.get('[data-test="shopping-cart-badge"]').should('not.exist');
 ```
-describe('My First Test', () => {
-  it('Visits the Kitchen Sink', () => {
-    cy.visit('https://example.cypress.io')
-    cy.contains('type').click()
-    cy.url().should('include', '/commands/actions')
-  })
-})
-```
-## 📖 Learning Notes:
 
-   This repo will track my progress as I learn Cypress step by step.
-   
-### Future commits will include:
+The full test also checks the cart count and verifies that the cart contains exactly the expected products before checkout.
 
-      Sample tests
-      Best practices
-      Notes and experiments
-## 📚 Resource  
+**Verified run:** 1 passed, 0 failed with Cypress 16.2.0 on Windows using headless Electron.
+
+[View the full Swag Labs test](cypress/e2e/Full_Stack_Projects/Swag_Labs/Swag_Labs.cy.js)
+
+## 📖 Learning Notes
+
+My first checkout flow clicked **Finish**. I then added checks for the confirmation page, the success message, and the cleared cart badge. These checks verify that the shopper can see that the order completed.
+
+### Future commits will include
+
+- Checkout validation cases, such as submitting the form with a required field empty.
+- More practice with fixtures, network intercepts, and reusable commands.
+
+## 📚 Resource
+
 - [Cypress Documentation](https://docs.cypress.io)
-- [GitHub Guides](https://guides.github.com)
-  
-👤 Author: Abhinandan Kumar Mishra  
-📅 Started: September 2026 (Learning phase)
+
+👤 Author: Abhinandan Kumar Mishra
