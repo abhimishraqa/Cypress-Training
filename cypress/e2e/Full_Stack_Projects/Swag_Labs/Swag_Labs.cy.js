@@ -73,22 +73,18 @@ describe('Swag Labs', () => {
       
     cy.contains('button', 'Add to cart').click();
 
-      //Check the cart badge; print in console.
-
-    cy.get('[data-test="shopping-cart-badge"]') .then((badge) => {
-      const count = parseInt(badge.text())
-      cy.log('No of products in the cart = ' + badge.text());
-      })
-      
-      //Go to product list page and then cart page
-    
+      // Verify the cart contains the two products that were kept.
+    cy.get('[data-test="shopping-cart-badge"]').should('have.text', '2');
     cy.get('#back-to-products').click();
     cy.get('[data-test="shopping-cart-link"]').click();
 
-      //Verify the title of the page; Print in console.
-
-    cy.get('.cart_item') .each((product) => {
-      cy.log(product.text()); 
+    cy.get('.cart_item').should('have.length', 2);
+    cy.get('.cart_item .inventory_item_name').should(($items) => {
+      const names = [...$items].map((item) => item.textContent.trim());
+      expect(names).to.have.members([
+        'Sauce Labs Fleece Jacket',
+        'Sauce Labs Bike Light',
+      ]);
     });
 
       // Go to checkout
@@ -102,12 +98,11 @@ describe('Swag Labs', () => {
     cy.get('#postal-code').type("12345")
     cy.get('[data-test="continue"]').click();
     cy.get('[data-test="finish"]').click();
-      
-      // Get the information and print in the console.
-      
-      // Go to success page
-      
-      // Get the success message; print in console. 
-    
+
+    cy.location('pathname').should('eq', '/checkout-complete.html');
+    cy.get('[data-test="complete-header"]')
+      .should('be.visible')
+      .and('have.text', 'Thank you for your order!');
+    cy.get('[data-test="shopping-cart-badge"]').should('not.exist');
   });
 });
