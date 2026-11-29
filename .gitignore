@@ -1,5 +1,4 @@
 node_modules/
-/cypress/e2e/Bihar_Niwas.cy.js
 /cypress/fixtures/ABHISHEK_SELF_ATTESTED.jpeg
 /cypress/fixtures/self_attested_img.jpg
 cypress/downloads/
